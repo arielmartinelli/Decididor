@@ -58,7 +58,8 @@ const SoundEngine = {
         const ctx = this.getAudioContext();
         if (!ctx) return;
 
-        const bufferSize = ctx.sampleRate * 0.05; // 50ms buffer
+        const duration = 0.15; // 150ms scraping duration
+        const bufferSize = ctx.sampleRate * duration;
         const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
@@ -70,12 +71,16 @@ const SoundEngine = {
 
         const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(800, ctx.currentTime);
-        filter.Q.setValueAtTime(3.5, ctx.currentTime);
+        
+        // Emulate irregular friction (random start pitch + pitch deceleration sweep)
+        const baseFreq = 950 + Math.random() * 400; 
+        filter.frequency.setValueAtTime(baseFreq, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(baseFreq * 0.65, ctx.currentTime + duration);
+        filter.Q.setValueAtTime(1.1, ctx.currentTime); // Low Q = wider band = gritty paper scrape feel
 
         const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.04, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
 
         noise.connect(filter);
         filter.connect(gain);
