@@ -342,13 +342,18 @@ class ScratchCard {
         ctx.save();
         ctx.translate(w / 2, h / 2);
 
+        // Scale stamp dynamically to fit smaller canvases on mobile viewports
+        const stampScale = Math.min(w / 250, h / 170, 1.0);
+        ctx.scale(stampScale, stampScale);
+
         // Wavy postal cancellation lines
+        const waveWidth = w / stampScale;
         ctx.beginPath();
         for (let lineY = -35; lineY <= 35; lineY += 16) {
-            ctx.moveTo(-w/2 + 15, lineY);
-            ctx.bezierCurveTo(-w/4, lineY - 8, -w/4, lineY + 8, -52, lineY);
+            ctx.moveTo(-waveWidth / 2 + 15, lineY);
+            ctx.bezierCurveTo(-waveWidth / 4, lineY - 8, -waveWidth / 4, lineY + 8, -52, lineY);
             ctx.moveTo(52, lineY);
-            ctx.bezierCurveTo(w/4, lineY - 8, w/4, lineY + 8, w/2 - 15, lineY);
+            ctx.bezierCurveTo(waveWidth / 4, lineY - 8, waveWidth / 4, lineY + 8, waveWidth / 2 - 15, lineY);
         }
         ctx.stroke();
 

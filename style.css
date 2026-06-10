@@ -1000,6 +1000,16 @@ body {
         flex: 1 1 45%;
     }
     
+    /* Mobile Grid layout: 2 columns */
+    .scratch-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+    
+    .scratch-result {
+        font-size: 1.8rem;
+    }
+    
     .wheel-container {
         width: 280px;
         height: 280px;
