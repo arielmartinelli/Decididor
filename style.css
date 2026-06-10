@@ -1,0 +1,1011 @@
+/* --- VINTAGE STAMP CSS DESIGN SYSTEM FOR DECIDIDOR --- */
+
+:root {
+    /* Color Palette - Vintage Inks & Aged Paper */
+    --bg-parchment: #f6f1e5;
+    --bg-card: #fdfbf7;
+    --bg-card-dark: #ebe4d3;
+    
+    --ink-sepia: #3c3530;
+    --ink-muted: #7d7065;
+    
+    /* Vintage Pastel Inks */
+    --pastel-terracotta: #d95d39;
+    --pastel-teal: #4f7c7a;
+    --pastel-mustard: #e5b25d;
+    --pastel-rose: #d18a99;
+    --pastel-sage: #86a397;
+    --pastel-plum: #8a4f7d;
+    --pastel-blue: #526f8d;
+    
+    --success-ink: #3f6e52;
+    --danger-ink: #a63a3a;
+    
+    /* Typography */
+    --font-header: 'Abril Fatface', Georgia, serif;
+    --font-body: 'Lora', Georgia, serif;
+    --font-ui: 'Outfit', sans-serif;
+    
+    /* Retro borders & Shadows */
+    --border-sepia: 3px solid var(--ink-sepia);
+    --border-sepia-thin: 1.5px solid var(--ink-sepia);
+    --shadow-flat: 5px 5px 0px var(--ink-sepia);
+    --shadow-flat-small: 3px 3px 0px var(--ink-sepia);
+    --shadow-flat-active: 0px 0px 0px var(--ink-sepia);
+    
+    --radius-retro: 6px;
+    --radius-round: 50%;
+    
+    --transition-snappy: 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-parchment);
+    /* Faded vintage texture overlay (radial dot grid simulation) */
+    background-image: 
+        radial-gradient(var(--ink-muted) 0.5px, transparent 0.5px),
+        radial-gradient(var(--ink-muted) 0.5px, #f6f1e5 0.5px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    color: var(--ink-sepia);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* App Container */
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header styling */
+.app-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(2px 2px 0px var(--ink-sepia));
+}
+
+.app-header h1 {
+    font-family: var(--font-header);
+    font-size: 3.5rem;
+    font-weight: normal;
+    color: var(--ink-sepia);
+    text-shadow: 3px 3px 0px var(--bg-card), 6px 6px 0px var(--ink-sepia);
+    letter-spacing: 0.02em;
+}
+
+.subtitle {
+    color: var(--ink-muted);
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-style: italic;
+    max-width: 500px;
+    margin: 0.5rem auto 0;
+}
+
+/* Sound Switch */
+.btn-sound {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-card);
+    border: var(--border-sepia);
+    color: var(--ink-sepia);
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-retro);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-flat-small);
+    transition: var(--transition-snappy);
+}
+
+.btn-sound svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--ink-sepia);
+    fill: none;
+}
+
+.btn-sound:hover {
+    transform: translateY(calc(-50% - 2px));
+    box-shadow: 5px 5px 0px var(--ink-sepia);
+}
+
+.btn-sound:active {
+    transform: translateY(calc(-50% + 2px));
+    box-shadow: 0px 0px 0px var(--ink-sepia);
+}
+
+.btn-sound.muted {
+    background: var(--bg-card-dark);
+    color: var(--ink-muted);
+}
+
+.btn-sound.muted svg {
+    stroke: var(--ink-muted);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Navigation Tabs */
+.app-nav {
+    display: flex;
+    background: var(--bg-card-dark);
+    border: var(--border-sepia);
+    padding: 0.4rem;
+    border-radius: var(--radius-retro);
+    gap: 0.4rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-flat);
+}
+
+.nav-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 2px dashed transparent;
+    color: var(--ink-muted);
+    padding: 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    transition: var(--transition-snappy);
+}
+
+.nav-tab:hover {
+    color: var(--ink-sepia);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-tab.active {
+    background: var(--bg-card);
+    color: var(--ink-sepia);
+    border: 2px dashed var(--ink-sepia);
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+}
+
+.tab-icon {
+    font-size: 1.15rem;
+}
+
+/* Main Content Wrapper */
+.app-main {
+    flex: 1;
+    position: relative;
+}
+
+/* Tab contents animation */
+.tab-content {
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Content Headers */
+.content-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    background: var(--bg-card);
+    border: var(--border-sepia-thin);
+    border-radius: var(--radius-retro);
+    padding: 1.25rem;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+}
+
+.content-header h2 {
+    font-family: var(--font-header);
+    font-size: 2.25rem;
+    font-weight: normal;
+    margin-bottom: 0.25rem;
+    color: var(--ink-sepia);
+}
+
+.content-header p {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+/* Stamp Casing Cards */
+.card-glass {
+    background: var(--bg-card);
+    border: var(--border-sepia);
+    border-radius: var(--radius-retro);
+    box-shadow: var(--shadow-flat);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Inset perforated dash for stamp card container */
+.card-glass::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px dashed var(--ink-muted);
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 0;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--bg-card);
+    color: var(--ink-sepia);
+    border: var(--border-sepia);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-retro);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-flat-small);
+    transition: var(--transition-snappy);
+    z-index: 2;
+    position: relative;
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--ink-sepia);
+    fill: none;
+}
+
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--ink-sepia);
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--ink-sepia);
+}
+
+.btn-primary {
+    background: var(--bg-card-dark);
+}
+
+.btn-glow {
+    background: var(--pastel-terracotta);
+    color: #fff;
+}
+
+.btn-glow svg {
+    stroke: #fff;
+}
+
+.btn-glow:hover {
+    background: #c24b29;
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition-snappy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.btn-text:hover {
+    color: var(--ink-sepia);
+}
+
+/* Action Bar */
+.action-bar {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+/* ==========================================================================
+   FEATURE: VINTAGE SCRATCH POSTAGE STAMPS
+   ========================================================================== */
+
+.scratch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.75rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.scratch-card {
+    aspect-ratio: 16 / 11;
+    position: relative;
+    border-radius: 2px;
+    background: var(--bg-card);
+    border: var(--border-sepia);
+    box-shadow: var(--shadow-flat-small);
+    user-select: none;
+    touch-action: none;
+    transition: var(--transition-snappy);
+    overflow: hidden;
+}
+
+/* Internal stamp perforation perforation lines */
+.scratch-card::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1.5px dashed var(--ink-muted);
+    border-radius: 1px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.scratch-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--ink-sepia);
+}
+
+.scratch-card.revealed {
+    border-color: var(--ink-muted);
+    box-shadow: 1px 1px 0px var(--ink-sepia);
+}
+
+.scratch-card.revealed::after {
+    border-color: rgba(125, 112, 101, 0.3);
+}
+
+.scratch-card-underlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #faf6ee;
+    z-index: 1;
+}
+
+/* Faded stamp paper background overlay */
+.scratch-card-underlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(rgba(0,0,0,0.02) 25%, transparent 26%) 0 0/6px 6px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.scratch-result {
+    font-family: var(--font-header);
+    font-size: 3.2rem;
+    letter-spacing: 0.05em;
+    transform: rotate(-4deg); /* Retro ink stamp tilt */
+    animation: stamp-apply 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Ink color tones */
+.scratch-result.si, .scratch-result.vos {
+    color: var(--pastel-teal);
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+}
+
+.scratch-result.no, .scratch-result.yo {
+    color: var(--pastel-terracotta);
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+}
+
+.scratch-card-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233c3530' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle></svg>") 12 12, auto;
+    transition: opacity 0.4s ease-out;
+}
+
+.scratch-card-canvas.fading {
+    opacity: 0;
+}
+
+/* ==========================================================================
+   FEATURE: RULETA & DADO (SPLIT WORKSPACE)
+   ========================================================================== */
+
+.tool-split {
+    display: flex;
+    gap: 2rem;
+    flex-direction: column;
+}
+
+@media (min-width: 850px) {
+    .tool-split {
+        flex-direction: row;
+    }
+    .panel-options {
+        flex: 1.1;
+    }
+    .panel-display {
+        flex: 1.5;
+    }
+}
+
+.panel-options {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 520px;
+    z-index: 1;
+}
+
+.panel-options h3 {
+    font-family: var(--font-header);
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-bottom: 1rem;
+    color: var(--ink-sepia);
+    border-bottom: 2px dashed var(--ink-muted);
+    padding-bottom: 0.5rem;
+}
+
+.panel-display {
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    z-index: 1;
+}
+
+/* Form and scrollable list inputs */
+.add-option-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.add-option-form input, .dice-option-row input {
+    flex: 1;
+    background: #faf8f2;
+    border: var(--border-sepia-thin);
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-retro);
+    color: var(--ink-sepia);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-snappy);
+}
+
+.add-option-form input:focus, .dice-option-row input:focus {
+    border-color: var(--ink-sepia);
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+    background: #fff;
+}
+
+.add-option-form button {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-retro);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.options-scroll-container {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding-right: 0.5rem;
+    min-height: 180px;
+}
+
+.options-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+.options-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.options-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--ink-muted);
+    border-radius: 3px;
+}
+
+.options-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.options-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #faf6ee;
+    border: var(--border-sepia-thin);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-retro);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.options-list li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 80%;
+}
+
+.btn-delete {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding: 2px;
+    transition: var(--transition-snappy);
+}
+
+.btn-delete:hover {
+    color: var(--danger-ink);
+    background: rgba(166, 58, 58, 0.1);
+}
+
+.btn-delete svg {
+    width: 16px;
+    height: 16px;
+}
+
+.panel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px dashed var(--ink-muted);
+    padding-top: 1rem;
+    margin-top: auto;
+}
+
+/* Retro Stamp Winner Banner */
+.winner-display {
+    text-align: center;
+    margin-top: 1.75rem;
+    background: #fdfbf7;
+    border: 3px solid var(--ink-sepia);
+    border-radius: var(--radius-retro);
+    padding: 0.8rem 2rem;
+    min-width: 250px;
+    animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+    box-shadow: 4px 4px 0px var(--ink-sepia);
+    position: relative;
+}
+
+.winner-display::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px dashed var(--ink-muted);
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+.winner-label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pastel-terracotta);
+    margin-bottom: 0.25rem;
+    font-weight: 800;
+}
+
+.winner-display h4 {
+    font-family: var(--font-header);
+    font-size: 2rem;
+    font-weight: normal;
+    color: var(--ink-sepia);
+}
+
+/* ==========================================================================
+   FEATURE: VINTAGE RULETA WHEEL
+   ========================================================================== */
+
+.wheel-container {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    max-width: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: var(--shadow-flat);
+    border: var(--border-sepia);
+    background: #faf6ee;
+}
+
+#ruleta-canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: block;
+}
+
+.wheel-indicator {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 34px;
+    background: var(--pastel-terracotta);
+    border: var(--border-sepia-thin);
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    z-index: 5;
+}
+
+.spin-center-btn {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: var(--border-sepia);
+    color: var(--ink-sepia);
+    font-family: var(--font-header);
+    font-size: 1.05rem;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 3px 3px 0px var(--ink-sepia);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-snappy);
+    outline: none;
+}
+
+.spin-center-btn:hover {
+    transform: scale(1.05) translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--ink-sepia);
+    background: var(--bg-card-dark);
+}
+
+.spin-center-btn:active {
+    transform: scale(0.95) translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--ink-sepia);
+}
+
+/* ==========================================================================
+   FEATURE: 3D DADO (VINTAGE STAMP STYLE)
+   ========================================================================== */
+
+.dice-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.dice-option-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.dice-face-label {
+    width: 24px;
+    height: 24px;
+    background: var(--bg-card-dark);
+    border: var(--border-sepia-thin);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    font-family: var(--font-ui);
+    color: var(--ink-sepia);
+}
+
+.dice-scene {
+    width: 180px;
+    height: 180px;
+    margin: 2.5rem auto;
+    perspective: 800px;
+}
+
+.dice {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.2, 0.85, 0.3, 1.05);
+    cursor: pointer;
+}
+
+.dice-face {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: #faf6ee;
+    border: var(--border-sepia);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    box-shadow: inset 0 0 15px rgba(60, 53, 48, 0.12);
+}
+
+/* Inner stamp dash for dice faces */
+.dice-face::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px dashed var(--ink-muted);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.face-title {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    word-break: break-word;
+    max-height: 52px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    width: 100%;
+    color: var(--ink-sepia);
+    z-index: 1;
+}
+
+/* 3D Face alignments */
+.face-front  { transform: rotateY(0deg) translateZ(90px); }
+.face-back   { transform: rotateY(180deg) translateZ(90px); }
+.face-right  { transform: rotateY(90deg) translateZ(90px); }
+.face-left   { transform: rotateY(-90deg) translateZ(90px); }
+.face-top    { transform: rotateX(90deg) translateZ(90px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(90px); }
+
+/* Custom 3D Rolling Animation class */
+.dice.rolling {
+    animation: roll-wildly 1.2s ease-in-out infinite;
+}
+
+@keyframes roll-wildly {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(720deg) rotateY(1080deg) rotateZ(360deg); }
+}
+
+/* Dots design on dice faces */
+.dots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 46px;
+    height: 46px;
+    justify-items: center;
+    align-items: center;
+    background: rgba(60, 53, 48, 0.06);
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px dashed var(--ink-muted);
+    z-index: 1;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-sepia);
+}
+
+/* Position dots depending on count */
+.face-front .dot { grid-area: 2 / 2; background: var(--pastel-terracotta); } /* Dot 1 */
+
+.face-back .dot:nth-child(1) { grid-area: 1 / 1; } /* Dot 2 */
+.face-back .dot:nth-child(2) { grid-area: 3 / 3; }
+
+.face-right .dot:nth-child(1) { grid-area: 1 / 1; } /* Dot 3 */
+.face-right .dot:nth-child(2) { grid-area: 2 / 2; }
+.face-right .dot:nth-child(3) { grid-area: 3 / 3; }
+
+.face-left .dot:nth-child(1) { grid-area: 1 / 1; } /* Dot 4 */
+.face-left .dot:nth-child(2) { grid-area: 1 / 3; }
+.face-left .dot:nth-child(3) { grid-area: 3 / 1; }
+.face-left .dot:nth-child(4) { grid-area: 3 / 3; }
+
+.face-top .dot:nth-child(1) { grid-area: 1 / 1; } /* Dot 5 */
+.face-top .dot:nth-child(2) { grid-area: 1 / 3; }
+.face-top .dot:nth-child(3) { grid-area: 2 / 2; background: var(--pastel-teal); }
+.face-top .dot:nth-child(4) { grid-area: 3 / 1; }
+.face-top .dot:nth-child(5) { grid-area: 3 / 3; }
+
+.face-bottom .dot:nth-child(1) { grid-area: 1 / 1; } /* Dot 6 */
+.face-bottom .dot:nth-child(2) { grid-area: 1 / 3; }
+.face-bottom .dot:nth-child(3) { grid-area: 2 / 1; }
+.face-bottom .dot:nth-child(4) { grid-area: 2 / 3; }
+.face-bottom .dot:nth-child(5) { grid-area: 3 / 1; }
+.face-bottom .dot:nth-child(6) { grid-area: 3 / 3; }
+
+.roll-action-btn {
+    width: 180px;
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.app-footer {
+    text-align: center;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+    border-top: 2px dashed var(--ink-muted);
+    margin-top: 4rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+
+@keyframes stamp-apply {
+    from { opacity: 0; transform: scale(1.6) rotate(15deg); filter: blur(2px); }
+    to { opacity: 1; transform: scale(1) rotate(-4deg); filter: blur(0); }
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive Overrides */
+@media (max-width: 600px) {
+    .app-container {
+        padding: 1rem;
+    }
+    
+    .app-header h1 {
+        font-size: 2.75rem;
+    }
+    
+    .btn-sound {
+        position: relative;
+        transform: none;
+        top: 0;
+        margin: 1.25rem auto 0;
+        width: fit-content;
+    }
+    
+    .btn-sound:hover {
+        transform: translateY(-2px);
+    }
+    .btn-sound:active {
+        transform: translateY(2px);
+    }
+    
+    .app-nav {
+        flex-wrap: wrap;
+        border-radius: var(--radius-retro);
+    }
+    
+    .nav-tab {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.85rem;
+        flex: 1 1 45%;
+    }
+    
+    .wheel-container {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .winner-display h4 {
+        font-size: 1.5rem;
+    }
+}

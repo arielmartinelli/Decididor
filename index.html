@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decididor - Elige al Azar y Raspa tu Destino</title>
+    <meta name="description" content="Decididor interactivo con raspaditas de Sí o No, Vos y Yo, ruleta personalizada y dados 3D. ¡Toma tus decisiones de forma divertida y visual!">
+    
+    <!-- Google Fonts: Abril Fatface & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Confetti canvas overlay -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">✨</span>
+                <h1>Decididor</h1>
+            </div>
+            <p class="subtitle">Deja que el azar decida por vos: raspá, girá o tirá los dados</p>
+            
+            <!-- Floating sound toggle -->
+            <button id="sound-toggle" class="btn-sound" aria-label="Alternar Sonido">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-speaker-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-speaker-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                <span>Sonido</span>
+            </button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-nav" aria-label="Menú principal">
+            <button class="nav-tab active" data-tab="tab-si-no" id="btn-tab-si-no">
+                <span class="tab-icon">❓</span>
+                <span class="tab-label">¿Sí o No?</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-vos-yo" id="btn-tab-vos-yo">
+                <span class="tab-icon">👥</span>
+                <span class="tab-label">¿Vos o Yo?</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-ruleta" id="btn-tab-ruleta">
+                <span class="tab-icon">🎡</span>
+                <span class="tab-label">Ruleta</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-dado" id="btn-tab-dado">
+                <span class="tab-icon">🎲</span>
+                <span class="tab-label">Dado 3D</span>
+            </button>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            <!-- TAB: SI O NO -->
+            <section id="tab-si-no" class="tab-content active">
+                <div class="content-header">
+                    <h2>Raspadita ¿Sí o No?</h2>
+                    <p>Raspá las tarjetas con el mouse o con tu dedo para descubrir la respuesta oculta.</p>
+                </div>
+                <div class="scratch-grid" id="si-no-grid">
+                    <!-- Cards will be generated dynamically in JS -->
+                </div>
+                <div class="action-bar">
+                    <button class="btn btn-primary btn-reset" id="reset-si-no">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Reiniciar Tarjetas
+                    </button>
+                </div>
+            </section>
+
+            <!-- TAB: VOS Y YO -->
+            <section id="tab-vos-yo" class="tab-content">
+                <div class="content-header">
+                    <h2>Raspadita ¿Vos o Yo?</h2>
+                    <p>Ideal para decidir quién hace las compras, quién lava los platos o quién tiene la razón.</p>
+                </div>
+                <div class="scratch-grid" id="vos-yo-grid">
+                    <!-- Cards will be generated dynamically in JS -->
+                </div>
+                <div class="action-bar">
+                    <button class="btn btn-primary btn-reset" id="reset-vos-yo">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Reiniciar Tarjetas
+                    </button>
+                </div>
+            </section>
+
+            <!-- TAB: RULETA -->
+            <section id="tab-ruleta" class="tab-content">
+                <div class="content-header">
+                    <h2>Ruleta de Opciones</h2>
+                    <p>Agregá tus propias opciones, hacé girar la ruleta y que la suerte elija.</p>
+                </div>
+                <div class="tool-split">
+                    <!-- Options Panel -->
+                    <div class="panel-options card-glass">
+                        <h3>Opciones de la Ruleta</h3>
+                        <form id="ruleta-add-form" class="add-option-form">
+                            <input type="text" id="ruleta-input" placeholder="Ej: Pizza, Hamburguesas, Sushi..." maxlength="40" required>
+                            <button type="submit" class="btn btn-glow" aria-label="Agregar opción">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </form>
+                        <div class="options-scroll-container">
+                            <ul id="ruleta-options-list" class="options-list">
+                                <!-- Options dynamically rendered -->
+                            </ul>
+                        </div>
+                        <div class="panel-footer">
+                            <button id="ruleta-clear-all" class="btn-text">Borrar Todo</button>
+                            <button id="ruleta-reset-defaults" class="btn-text">Opciones por Defecto</button>
+                        </div>
+                    </div>
+
+                    <!-- Roulette Wheel Panel -->
+                    <div class="panel-display card-glass">
+                        <div class="wheel-container">
+                            <div class="wheel-indicator"></div>
+                            <canvas id="ruleta-canvas" width="450" height="450"></canvas>
+                            <button id="ruleta-spin-btn" class="spin-center-btn">¡GIRAR!</button>
+                        </div>
+                        <div class="winner-display hidden" id="ruleta-winner-card">
+                            <p class="winner-label">¡Resultado!</p>
+                            <h4 id="ruleta-winner-text">Pizza</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: DADO -->
+            <section id="tab-dado" class="tab-content">
+                <div class="content-header">
+                    <h2>Dado de Opciones</h2>
+                    <p>Escribí hasta 6 opciones para las caras del dado. ¡Hacé clic en él para tirarlo!</p>
+                </div>
+                <div class="tool-split">
+                    <!-- Options Panel -->
+                    <div class="panel-options card-glass">
+                        <h3>Caras del Dado (Máximo 6)</h3>
+                        <div class="dice-options-grid" id="dice-inputs-container">
+                            <!-- 6 input rows dynamically populated, mapping to faces -->
+                        </div>
+                        <div class="panel-footer">
+                            <button id="dice-reset-defaults" class="btn-text">Valores por Defecto</button>
+                        </div>
+                    </div>
+
+                    <!-- 3D Dice Display Panel -->
+                    <div class="panel-display card-glass">
+                        <div class="dice-scene">
+                            <div class="dice" id="cube">
+                                <div class="dice-face face-front" data-face="1">
+                                    <span class="face-title">Opción 1</span>
+                                    <div class="dots"><span class="dot"></span></div>
+                                </div>
+                                <div class="dice-face face-back" data-face="2">
+                                    <span class="face-title">Opción 2</span>
+                                    <div class="dots"><span class="dot"></span><span class="dot"></span></div>
+                                </div>
+                                <div class="dice-face face-right" data-face="3">
+                                    <span class="face-title">Opción 3</span>
+                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                </div>
+                                <div class="dice-face face-left" data-face="4">
+                                    <span class="face-title">Opción 4</span>
+                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                </div>
+                                <div class="dice-face face-top" data-face="5">
+                                    <span class="face-title">Opción 5</span>
+                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                </div>
+                                <div class="dice-face face-bottom" data-face="6">
+                                    <span class="face-title">Opción 6</span>
+                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="dice-roll-btn" class="btn btn-glow roll-action-btn">
+                            Tirar Dado 🎲
+                        </button>
+                        <div class="winner-display hidden" id="dice-winner-card">
+                            <p class="winner-label">¡El dado dice!</p>
+                            <h4 id="dice-winner-text">Opción 1</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Decididor | Hecho para tomar decisiones sin dar vueltas.</p>
+        </footer>
+    </div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>
