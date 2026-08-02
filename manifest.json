@@ -1,0 +1,45 @@
+{
+  "name": "Decididor",
+  "short_name": "Decididor",
+  "description": "Raspaditas, ruleta con pesos y dado 3D para tomar decisiones al azar. Funciona sin conexión.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f1e5",
+  "theme_color": "#f6f1e5",
+  "categories": ["utilities", "entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Ruleta", "url": "./#ruleta" },
+    { "name": "Dado 3D", "url": "./#dado" },
+    { "name": "¿Sí o No?", "url": "./#si-no" }
+  ]
+}

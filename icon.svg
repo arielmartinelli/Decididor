@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Decididor">
+  <rect width="512" height="512" rx="96" fill="#f6f1e5"/>
+  <rect x="56" y="56" width="400" height="400" rx="24" fill="#fdfbf7" stroke="#3c3530" stroke-width="16"/>
+  <rect x="88" y="88" width="336" height="336" rx="12" fill="none" stroke="#6d6157" stroke-width="6" stroke-dasharray="18 14"/>
+  <circle cx="256" cy="238" r="104" fill="none" stroke="#3c3530" stroke-width="12"/>
+  <path d="M256 134 A104 104 0 0 1 360 238 L256 238 Z" fill="#d95d39"/>
+  <path d="M360 238 A104 104 0 0 1 256 342 L256 238 Z" fill="#4f7c7a"/>
+  <path d="M256 342 A104 104 0 0 1 152 238 L256 238 Z" fill="#e5b25d"/>
+  <path d="M152 238 A104 104 0 0 1 256 134 L256 238 Z" fill="#8a4f7d"/>
+  <circle cx="256" cy="238" r="30" fill="#fdfbf7" stroke="#3c3530" stroke-width="10"/>
+  <path d="M256 108 L274 140 L238 140 Z" fill="#d95d39" stroke="#3c3530" stroke-width="8" stroke-linejoin="round"/>
+  <text x="256" y="404" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#3c3530">DECIDIR</text>
+</svg>

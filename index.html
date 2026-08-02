@@ -2,191 +2,291 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Decididor - Elige al Azar y Raspa tu Destino</title>
-    <meta name="description" content="Decididor interactivo con raspaditas de Sí o No, Vos y Yo, ruleta personalizada y dados 3D. ¡Toma tus decisiones de forma divertida y visual!">
-    
-    <!-- Google Fonts: Abril Fatface & Lora -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Decididor - Elegí al azar y raspá tu destino</title>
+    <meta name="description" content="Decididor interactivo con raspaditas de Sí o No, Vos y Yo, ruleta personalizada con pesos y dado 3D. Tomá tus decisiones de forma divertida, visual y sin conexión.">
+    <meta name="theme-color" content="#f6f1e5">
+    <meta name="color-scheme" content="light dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Decididor">
+    <meta property="og:description" content="Raspá, girá o tirá los dados. Que el azar decida por vos.">
+    <meta property="og:locale" content="es_AR">
+
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Google Fonts: Abril Fatface, Lora, Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Confetti canvas overlay -->
-    <canvas id="confetti-canvas"></canvas>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+    <!-- Confetti / dust particle overlay -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Live region for screen readers -->
+    <div id="sr-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <div class="app-container">
         <!-- Header -->
         <header class="app-header">
             <div class="logo-area">
-                <span class="logo-icon">✨</span>
+                <span class="logo-icon" aria-hidden="true">✨</span>
                 <h1>Decididor</h1>
             </div>
-            <p class="subtitle">Deja que el azar decida por vos: raspá, girá o tirá los dados</p>
-            
-            <!-- Floating sound toggle -->
-            <button id="sound-toggle" class="btn-sound" aria-label="Alternar Sonido">
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon-speaker-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon-speaker-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-                <span>Sonido</span>
-            </button>
+            <p class="subtitle">Dejá que el azar decida por vos: raspá, girá o tirá los dados</p>
+
+            <div class="header-actions">
+                <button id="history-toggle" class="btn-chip" aria-expanded="false" aria-controls="history-drawer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                    <span>Historial</span>
+                    <span class="chip-count" id="history-count" hidden>0</span>
+                </button>
+
+                <button id="motion-toggle" class="btn-chip" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
+                    <span id="motion-label">Animaciones</span>
+                </button>
+
+                <button id="sound-toggle" class="btn-chip" aria-pressed="true">
+                    <svg class="icon-speaker-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <svg class="icon-speaker-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    <span id="sound-label">Sonido</span>
+                </button>
+            </div>
         </header>
 
         <!-- Navigation Tabs -->
-        <nav class="app-nav" aria-label="Menú principal">
-            <button class="nav-tab active" data-tab="tab-si-no" id="btn-tab-si-no">
-                <span class="tab-icon">❓</span>
-                <span class="tab-label">¿Sí o No?</span>
-            </button>
-            <button class="nav-tab" data-tab="tab-vos-yo" id="btn-tab-vos-yo">
-                <span class="tab-icon">👥</span>
-                <span class="tab-label">¿Vos o Yo?</span>
-            </button>
-            <button class="nav-tab" data-tab="tab-ruleta" id="btn-tab-ruleta">
-                <span class="tab-icon">🎡</span>
-                <span class="tab-label">Ruleta</span>
-            </button>
-            <button class="nav-tab" data-tab="tab-dado" id="btn-tab-dado">
-                <span class="tab-icon">🎲</span>
-                <span class="tab-label">Dado 3D</span>
-            </button>
+        <nav class="app-nav" aria-label="Herramientas">
+            <div class="tablist" role="tablist" aria-label="Herramientas de decisión">
+                <button class="nav-tab active" role="tab" id="btn-tab-si-no" data-tab="tab-si-no" aria-selected="true" aria-controls="tab-si-no" tabindex="0">
+                    <span class="tab-icon" aria-hidden="true">❓</span>
+                    <span class="tab-label">¿Sí o No?</span>
+                    <kbd aria-hidden="true">1</kbd>
+                </button>
+                <button class="nav-tab" role="tab" id="btn-tab-vos-yo" data-tab="tab-vos-yo" aria-selected="false" aria-controls="tab-vos-yo" tabindex="-1">
+                    <span class="tab-icon" aria-hidden="true">👥</span>
+                    <span class="tab-label">¿Vos o Yo?</span>
+                    <kbd aria-hidden="true">2</kbd>
+                </button>
+                <button class="nav-tab" role="tab" id="btn-tab-ruleta" data-tab="tab-ruleta" aria-selected="false" aria-controls="tab-ruleta" tabindex="-1">
+                    <span class="tab-icon" aria-hidden="true">🎡</span>
+                    <span class="tab-label">Ruleta</span>
+                    <kbd aria-hidden="true">3</kbd>
+                </button>
+                <button class="nav-tab" role="tab" id="btn-tab-dado" data-tab="tab-dado" aria-selected="false" aria-controls="tab-dado" tabindex="-1">
+                    <span class="tab-icon" aria-hidden="true">🎲</span>
+                    <span class="tab-label">Dado 3D</span>
+                    <kbd aria-hidden="true">4</kbd>
+                </button>
+            </div>
         </nav>
 
         <!-- Main Workspace -->
-        <main class="app-main">
+        <main class="app-main" id="main-content">
             <!-- TAB: SI O NO -->
-            <section id="tab-si-no" class="tab-content active">
+            <section id="tab-si-no" class="tab-content active" role="tabpanel" aria-labelledby="btn-tab-si-no" tabindex="0">
                 <div class="content-header">
                     <h2>Raspadita ¿Sí o No?</h2>
-                    <p>Raspá las tarjetas con el mouse o con tu dedo para descubrir la respuesta oculta.</p>
+                    <p>Raspá las tarjetas con el mouse o el dedo. Con teclado: Tab para moverte y Enter para revelar.</p>
                 </div>
-                <div class="scratch-grid" id="si-no-grid">
-                    <!-- Cards will be generated dynamically in JS -->
+
+                <div class="pair-editor card-glass" data-pair="si-no">
+                    <span class="pair-editor-title">Etiquetas</span>
+                    <label class="pair-field">
+                        <span class="visually-hidden">Primera opción</span>
+                        <input type="text" id="pair-si-no-a" maxlength="12" value="SÍ" data-role="a" autocomplete="off">
+                    </label>
+                    <span class="pair-vs" aria-hidden="true">vs</span>
+                    <label class="pair-field">
+                        <span class="visually-hidden">Segunda opción</span>
+                        <input type="text" id="pair-si-no-b" maxlength="12" value="NO" data-role="b" autocomplete="off">
+                    </label>
+                    <button class="btn-text" data-action="pair-reset">Restaurar</button>
                 </div>
+
+                <div class="scratch-grid" id="si-no-grid"></div>
+
                 <div class="action-bar">
-                    <button class="btn btn-primary btn-reset" id="reset-si-no">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                        Reiniciar Tarjetas
+                    <button class="btn btn-primary" id="reveal-si-no">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        Revelar todas
+                    </button>
+                    <button class="btn btn-primary" id="reset-si-no">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        Reiniciar <kbd aria-hidden="true">R</kbd>
                     </button>
                 </div>
             </section>
 
             <!-- TAB: VOS Y YO -->
-            <section id="tab-vos-yo" class="tab-content">
+            <section id="tab-vos-yo" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-vos-yo" tabindex="0" hidden>
                 <div class="content-header">
                     <h2>Raspadita ¿Vos o Yo?</h2>
                     <p>Ideal para decidir quién hace las compras, quién lava los platos o quién tiene la razón.</p>
                 </div>
-                <div class="scratch-grid" id="vos-yo-grid">
-                    <!-- Cards will be generated dynamically in JS -->
+
+                <div class="pair-editor card-glass" data-pair="vos-yo">
+                    <span class="pair-editor-title">Etiquetas</span>
+                    <label class="pair-field">
+                        <span class="visually-hidden">Primera opción</span>
+                        <input type="text" id="pair-vos-yo-a" maxlength="12" value="VOS" data-role="a" autocomplete="off">
+                    </label>
+                    <span class="pair-vs" aria-hidden="true">vs</span>
+                    <label class="pair-field">
+                        <span class="visually-hidden">Segunda opción</span>
+                        <input type="text" id="pair-vos-yo-b" maxlength="12" value="YO" data-role="b" autocomplete="off">
+                    </label>
+                    <button class="btn-text" data-action="pair-reset">Restaurar</button>
                 </div>
+
+                <div class="scratch-grid" id="vos-yo-grid"></div>
+
                 <div class="action-bar">
-                    <button class="btn btn-primary btn-reset" id="reset-vos-yo">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                        Reiniciar Tarjetas
+                    <button class="btn btn-primary" id="reveal-vos-yo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        Revelar todas
+                    </button>
+                    <button class="btn btn-primary" id="reset-vos-yo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        Reiniciar <kbd aria-hidden="true">R</kbd>
                     </button>
                 </div>
             </section>
 
             <!-- TAB: RULETA -->
-            <section id="tab-ruleta" class="tab-content">
+            <section id="tab-ruleta" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-ruleta" tabindex="0" hidden>
                 <div class="content-header">
                     <h2>Ruleta de Opciones</h2>
-                    <p>Agregá tus propias opciones, hacé girar la ruleta y que la suerte elija.</p>
+                    <p>Agregá tus opciones, ajustá el peso de cada una y que la suerte elija.</p>
                 </div>
                 <div class="tool-split">
                     <!-- Options Panel -->
                     <div class="panel-options card-glass">
                         <h3>Opciones de la Ruleta</h3>
+
                         <form id="ruleta-add-form" class="add-option-form">
-                            <input type="text" id="ruleta-input" placeholder="Ej: Pizza, Hamburguesas, Sushi..." maxlength="40" required>
-                            <button type="submit" class="btn btn-glow" aria-label="Agregar opción">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <label class="visually-hidden" for="ruleta-input">Nueva opción</label>
+                            <input type="text" id="ruleta-input" placeholder="Ej: Pizza, Sushi, Empanadas..." maxlength="40" autocomplete="off" required>
+                            <button type="submit" class="btn btn-glow icon-btn" aria-label="Agregar opción">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                             </button>
                         </form>
+
+                        <p class="field-hint" id="ruleta-hint" role="status" aria-live="polite"></p>
+
+                        <details class="bulk-details" id="ruleta-bulk">
+                            <summary>Pegar varias opciones</summary>
+                            <label class="visually-hidden" for="ruleta-bulk-input">Opciones, una por línea</label>
+                            <textarea id="ruleta-bulk-input" rows="4" placeholder="Una opción por línea&#10;o separadas por comas"></textarea>
+                            <div class="bulk-actions">
+                                <button type="button" class="btn btn-primary btn-sm" id="ruleta-bulk-add">Agregar todas</button>
+                                <button type="button" class="btn-text" id="ruleta-bulk-replace">Reemplazar lista</button>
+                            </div>
+                        </details>
+
                         <div class="options-scroll-container">
-                            <ul id="ruleta-options-list" class="options-list">
-                                <!-- Options dynamically rendered -->
-                            </ul>
+                            <ul id="ruleta-options-list" class="options-list"></ul>
+                            <p class="empty-state hidden" id="ruleta-empty">Todavía no hay opciones. Agregá al menos dos.</p>
                         </div>
+
+                        <label class="switch-row">
+                            <input type="checkbox" id="ruleta-remove-winner">
+                            <span>Eliminar el ganador después de girar</span>
+                        </label>
+
                         <div class="panel-footer">
-                            <button id="ruleta-clear-all" class="btn-text">Borrar Todo</button>
-                            <button id="ruleta-reset-defaults" class="btn-text">Opciones por Defecto</button>
+                            <button id="ruleta-clear-all" class="btn-text" type="button">Borrar todo</button>
+                            <button id="ruleta-reset-defaults" class="btn-text" type="button">Por defecto</button>
                         </div>
                     </div>
 
                     <!-- Roulette Wheel Panel -->
                     <div class="panel-display card-glass">
                         <div class="wheel-container">
-                            <div class="wheel-indicator"></div>
-                            <canvas id="ruleta-canvas" width="450" height="450"></canvas>
+                            <div class="wheel-indicator" id="wheel-indicator" aria-hidden="true"></div>
+                            <canvas id="ruleta-canvas" role="img" aria-label="Ruleta de opciones"></canvas>
                             <button id="ruleta-spin-btn" class="spin-center-btn">¡GIRAR!</button>
                         </div>
+
                         <div class="winner-display hidden" id="ruleta-winner-card">
                             <p class="winner-label">¡Resultado!</p>
-                            <h4 id="ruleta-winner-text">Pizza</h4>
+                            <h4 id="ruleta-winner-text"></h4>
+                            <button class="btn-copy" data-copy-target="ruleta-winner-text" aria-label="Copiar resultado">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
                         </div>
+
+                        <p class="hint-inline">Atajo: <kbd>Espacio</kbd> para girar</p>
                     </div>
                 </div>
             </section>
 
             <!-- TAB: DADO -->
-            <section id="tab-dado" class="tab-content">
+            <section id="tab-dado" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-dado" tabindex="0" hidden>
                 <div class="content-header">
                     <h2>Dado de Opciones</h2>
-                    <p>Escribí hasta 6 opciones para las caras del dado. ¡Hacé clic en él para tirarlo!</p>
+                    <p>Escribí hasta 6 opciones para las caras del dado. Hacé clic en él para tirarlo.</p>
                 </div>
                 <div class="tool-split">
                     <!-- Options Panel -->
                     <div class="panel-options card-glass">
-                        <h3>Caras del Dado (Máximo 6)</h3>
-                        <div class="dice-options-grid" id="dice-inputs-container">
-                            <!-- 6 input rows dynamically populated, mapping to faces -->
-                        </div>
+                        <h3>Caras del Dado</h3>
+                        <div class="dice-options-grid" id="dice-inputs-container"></div>
                         <div class="panel-footer">
-                            <button id="dice-reset-defaults" class="btn-text">Valores por Defecto</button>
+                            <button id="dice-reset-defaults" class="btn-text" type="button">Valores por defecto</button>
                         </div>
                     </div>
 
                     <!-- 3D Dice Display Panel -->
                     <div class="panel-display card-glass">
                         <div class="dice-scene">
-                            <div class="dice" id="cube">
+                            <div class="dice" id="cube" role="button" tabindex="0" aria-label="Tirar el dado">
                                 <div class="dice-face face-front" data-face="1">
                                     <span class="face-title">Opción 1</span>
-                                    <div class="dots"><span class="dot"></span></div>
+                                    <div class="dots" aria-hidden="true"><span class="dot"></span></div>
                                 </div>
                                 <div class="dice-face face-back" data-face="2">
                                     <span class="face-title">Opción 2</span>
-                                    <div class="dots"><span class="dot"></span><span class="dot"></span></div>
+                                    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span></div>
                                 </div>
                                 <div class="dice-face face-right" data-face="3">
                                     <span class="face-title">Opción 3</span>
-                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
                                 </div>
                                 <div class="dice-face face-left" data-face="4">
                                     <span class="face-title">Opción 4</span>
-                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
                                 </div>
                                 <div class="dice-face face-top" data-face="5">
                                     <span class="face-title">Opción 5</span>
-                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
                                 </div>
                                 <div class="dice-face face-bottom" data-face="6">
                                     <span class="face-title">Opción 6</span>
-                                    <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
                                 </div>
                             </div>
+                            <div class="dice-shadow" id="dice-shadow" aria-hidden="true"></div>
                         </div>
-                        <button id="dice-roll-btn" class="btn btn-glow roll-action-btn">
-                            Tirar Dado 🎲
-                        </button>
+
+                        <button id="dice-roll-btn" class="btn btn-glow roll-action-btn">Tirar dado 🎲</button>
+
                         <div class="winner-display hidden" id="dice-winner-card">
                             <p class="winner-label">¡El dado dice!</p>
-                            <h4 id="dice-winner-text">Opción 1</h4>
+                            <h4 id="dice-winner-text"></h4>
+                            <button class="btn-copy" data-copy-target="dice-winner-text" aria-label="Copiar resultado">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
                         </div>
+
+                        <p class="hint-inline">Atajo: <kbd>Espacio</kbd> para tirar</p>
                     </div>
                 </div>
             </section>
@@ -194,11 +294,34 @@
 
         <!-- Footer -->
         <footer class="app-footer">
-            <p>&copy; 2026 Decididor | Hecho para tomar decisiones sin dar vueltas.</p>
+            <p>&copy; 2026 Decididor · Hecho para tomar decisiones sin dar vueltas.</p>
+            <p class="footer-shortcuts">
+                <kbd>1</kbd>–<kbd>4</kbd> pestañas · <kbd>Espacio</kbd> acción · <kbd>R</kbd> reiniciar ·
+                <kbd>H</kbd> historial · <kbd>M</kbd> sonido
+            </p>
         </footer>
     </div>
 
-    <!-- Script loading -->
-    <script src="app.js"></script>
+    <!-- History Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="history-drawer" id="history-drawer" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+        <div class="drawer-head">
+            <h2 id="history-title">Historial</h2>
+            <button class="btn-icon" id="history-close" aria-label="Cerrar historial">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <ul class="history-list" id="history-list"></ul>
+        <p class="empty-state" id="history-empty">Todavía no hay decisiones registradas.</p>
+        <div class="drawer-foot">
+            <button class="btn-text" id="history-copy" type="button">Copiar historial</button>
+            <button class="btn-text danger" id="history-clear" type="button">Borrar historial</button>
+        </div>
+    </aside>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="app.js" defer></script>
 </body>
 </html>
